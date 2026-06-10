@@ -1,0 +1,12 @@
+services:
+  github-bot:
+    build: .
+    container_name: github-activity-bot
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./src/data:/app/src/data
